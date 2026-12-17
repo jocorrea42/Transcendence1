@@ -300,7 +300,7 @@ export function getCookie(name) {
 
 async function refreshToken() {
     try {
-        let response = await fetch('https://localhost:8000/users/TokenRefresh/', {
+        let response = await fetch('https://localhost:3042/users/TokenRefresh/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

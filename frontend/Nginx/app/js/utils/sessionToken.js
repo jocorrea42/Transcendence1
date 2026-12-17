@@ -23,7 +23,7 @@ function refreshAccessToken() {
     return;
   }
 
-  return fetch('https://localhost:3042/refresh-token', {
+  return fetch('https://localhost:3042/users/TokenRefresh/', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'

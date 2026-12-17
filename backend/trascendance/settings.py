@@ -10,8 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-$r1_wadruc=$3i$z2ki(@5xg!-baa4*h+3h-&j(-o9w!jx2k@h'
-
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-change-me')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -51,7 +50,9 @@ ROOT_URLCONF = 'trascendance.urls'
 # CORS_ALLOW_ALL_ORIGINS = True
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3042",  # Replace with your frontend's URL
+    "https://localhost:3042",
+    "https://127.0.0.1:3042",
+    "http://localhost:3042",
     "http://127.0.0.1:3042",
 ]
 
@@ -186,8 +187,7 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = '42pong1992@gmail.com'
-EMAIL_HOST_PASSWORD = 'mlsozbkuvjvabzhi'
-
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 ##Logging config para debugg
 
 LOGGING = {
@@ -205,9 +205,9 @@ LOGGING = {
 }
 
 #42API
-CLIENT_ID=os.environ['CLIENT_ID']
-CLIENT_SECRET=os.environ['CLIENT_SECRET']
-REDIRECT_URI='https://localhost:3042/callback_42'
+CLIENT_ID=os.environ.get('CLIENT_ID', '')
+CLIENT_SECRET=os.environ.get('CLIENT_SECRET', '')
+REDIRECT_URI=os.environ.get('REDIRECT_URI', 'https://localhost:3042/callback_42')
 
 #django sesion configurations
 
@@ -234,3 +234,12 @@ REST_FRAMEWORK = {
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 CSRF_COOKIE_SECURE = True
 SECURE_SSL_REDIRECT = True
+# --- Overrides por entorno (segunda pasada, 2026-12-17) ---
+# Si defines estas variables en .env, mandan sobre cualquier valor literal
+# anterior. Los literales antiguos deben rotarse y retirarse a mano por el
+# propietario: no se reproducen en el parche para no volver a difundirlos.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'false').strip().lower() in ('1', 'true', 'yes', 'on')
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()]
+SECRET_KEY = os.environ.get('SECRET_KEY', SECRET_KEY)
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', EMAIL_HOST_USER)
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', EMAIL_HOST_PASSWORD)

@@ -27,7 +27,12 @@ class FriendConsumer(AsyncWebsocketConsumer):
 			self.channel_name
 		)
 	async def receive(self,text_data):
-		data = json.loads(text_data)
+		try:
+			data = json.loads(text_data)
+		except (ValueError, TypeError):
+			return
+		if not isinstance(data, dict) or 'message' not in data:
+			return
 		message = data['message']
 
 		await self.channel_layer.group_send(

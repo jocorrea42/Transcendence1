@@ -1,0 +1,21 @@
+# Secretos y entorno local (nunca versionar valores reales)
+.env
+.env.*
+!.env.example
+
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+staticfiles/
+media/
+*.sqlite3
+
+# Datos locales de Docker/Postgres
+postgres/res/
+
+# Sistema / editores
+.DS_Store
+.idea/
+.vscode/

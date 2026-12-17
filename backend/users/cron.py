@@ -12,7 +12,7 @@ def do():
        )
        
 	for user in expired_users:
-		logger.info(f"User {user.id}: OTP={user.otp}, Expiry={user.otp_expiry_time}")
+		logger.info(f"User {user.id}: expired OTP cleared, Expiry={user.otp_expiry_time}")
        
 	updated_count = expired_users.update(otp='', otp_expiry_time=None)
        

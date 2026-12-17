@@ -2,12 +2,13 @@ from rest_framework import serializers
 from .models import PongUser , MatchHistory, Friendship
 
 class UserSerializer(serializers.ModelSerializer):
-	password2= serializers.CharField(style={'input_type': 'pasword'}, write_only = True)
+	password= serializers.CharField(style={'input_type': 'password'}, write_only = True)
+	password2= serializers.CharField(style={'input_type': 'password'}, write_only = True)
 	avatar_url = serializers.SerializerMethodField()
 	fortytwo_image_url = serializers.CharField(required=False, allow_blank=True)
 	class Meta:
 		model=PongUser
-		fields=['username', 'email', 'password','password2', 'otp', 'otp_expiry_time', 'online_status', 'avatar_url', 'fortytwo_image_url']
+		fields=['username', 'email', 'password','password2', 'online_status', 'avatar_url', 'fortytwo_image_url']
 	
 	def get_avatar_url(self,obj):
 		request = self.context.get('request')
@@ -16,11 +17,9 @@ class UserSerializer(serializers.ModelSerializer):
 		return None
 
 	def validate(self,attrs):
-		if attrs['password'] != attrs['password2']:
-			raise serializers.ValidationError({"password": "Passwords dont match",
-									  "password1" : attrs['password'],
-									  "password2" : attrs['password2']})
-		if PongUser.objects.filter(email=attrs['email']).exists():
+		if attrs.get('password') != attrs.get('password2'):
+			raise serializers.ValidationError({"password": "Passwords dont match"})
+		if attrs.get('email') and PongUser.objects.filter(email=attrs['email']).exists():
 			raise serializers.ValidationError({
 				"email": "A user with this email already exists."
 			})
